@@ -1,0 +1,11 @@
+Actual (columns are predictions),Billing and Payments,Customer Service,General Inquiry,Human Resources,IT Support,Product Support,Returns and Exchanges,Sales and Pre-Sales,Service Outages and Maintenance,Technical Support
+Billing and Payments,268,15,1,2,4,11,2,3,0,12
+Customer Service,12,301,3,3,24,50,10,9,1,68
+General Inquiry,0,2,30,0,1,7,0,1,0,6
+Human Resources,2,2,0,48,1,8,1,1,0,7
+IT Support,3,35,0,0,236,28,3,2,4,77
+Product Support,9,47,0,1,26,409,10,5,3,104
+Returns and Exchanges,6,17,0,1,6,15,103,2,0,14
+Sales and Pre-Sales,1,9,0,2,5,14,0,62,1,9
+Service Outages and Maintenance,1,1,0,0,9,2,0,1,105,13
+Technical Support,14,60,1,8,53,94,9,4,11,692

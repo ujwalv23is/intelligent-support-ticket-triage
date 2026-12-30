@@ -1,0 +1,11 @@
+Actual category (columns are predictions),Billing and Payments,Customer Service,General Inquiry,Human Resources,IT Support,Product Support,Returns and Exchanges,Sales and Pre-Sales,Service Outages and Maintenance,Technical Support
+Billing and Payments,1193,112,3,5,30,82,14,7,2,144
+Customer Service,58,1035,4,6,132,399,43,38,24,669
+General Inquiry,2,39,64,0,16,52,1,1,1,59
+Human Resources,14,41,0,113,32,54,2,2,2,88
+IT Support,34,163,3,6,725,229,18,12,34,717
+Product Support,61,327,4,12,191,1395,56,26,24,971
+Returns and Exchanges,31,123,0,2,42,159,287,12,4,158
+Sales and Pre-Sales,23,100,1,4,25,84,15,169,6,85
+Service Outages and Maintenance,5,20,0,3,37,36,3,1,464,93
+Technical Support,55,385,5,13,359,615,41,27,68,3166

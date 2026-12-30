@@ -1,0 +1,18 @@
+/.github/modernize/.runtime/
+/.vscode/settings.json
+__pycache__/
+*.pyc
+.venv/
+.env
+/.streamlit/secrets.toml
+
+# Live tickets and generated spreadsheets
+/tickets.csv
+/tickets.xlsx
+~$*.xlsx
+
+# Training data and intermediate outputs can be rebuilt locally.
+/tobi_support_source.csv
+/tobi_english_candidates.csv
+/model_comparison/predictions.csv
+/model_comparison/routing_model.joblib
