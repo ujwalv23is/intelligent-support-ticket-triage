@@ -34,6 +34,27 @@ def fit_pipeline(X, y, settings):
     return model
 
 
+def export_for_app(model, descriptions):
+    """Verify the portable representation before replacing the app's model."""
+    import io
+    import routing
+
+    vectorizer, svm_model = model.steps[0][1], model.steps[1][1]
+    buffer = io.BytesIO()
+    np.savez_compressed(buffer, terms=vectorizer.get_feature_names_out().astype(str),
+                        idf=vectorizer.idf_, coef=svm_model.coef_, bias=svm_model.intercept_,
+                        classes=svm_model.classes_.astype(str))
+    buffer.seek(0)
+    portable = routing.read_weights(buffer)
+    features = vectorizer.transform(descriptions)
+    expected = svm_model.predict(features)
+    for text, label, count in zip(descriptions, expected, features.getnnz(axis=1)):
+        # The dashboard falls back to keyword rules for an empty feature vector.
+        if routing.predict(text, portable) != (label if count else None):
+            raise ValueError("Portable model predictions differ from the training pipeline.")
+    routing.MODEL.write_bytes(buffer.getvalue())
+
+
 def run():
     OUT.mkdir(exist_ok=True)
     data = pd.read_csv(ROOT / "tobi_english_candidates.csv")
@@ -88,6 +109,7 @@ def run():
     path = OUT / "routing_candidate.joblib"
     joblib.dump(final, path, compress=3)
     restored = joblib.load(path)
+    export_for_app(restored, X)
     assert len(restored.classes_) == 10
     assert (restored.predict(X.head(100)) == final.predict(X.head(100))).all()
     print("Saved and verified", best)

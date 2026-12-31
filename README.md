@@ -53,8 +53,10 @@ These are internal benchmark results. The original model comparison used all fiv
 | --- | --- |
 | `dashboard.py`, `triage.py`, `duplicates.py`, `routing.py`, `excel_export.py`, `performance.py` | Application code for the full dashboard |
 | `demo.py` | Session-specific storage for the public Streamlit demo |
-| `requirements.txt` | Python dependencies for running, testing and training |
-| `tuned_model/routing_candidate.joblib` | ML suggestions. Without it the app falls back to rules |
+| `requirements.txt` | Dependencies for running the dashboard and tests |
+| `requirements-training.txt` | Additional dependencies for retraining with Python 3.13 |
+| `tuned_model/routing.npz` | Vocabulary, TF-IDF weights and Linear SVM coefficients for NumPy inference |
+| `tuned_model/routing_candidate.joblib` | Original fitted scikit-learn pipeline for training and verification |
 | `tuned_model/predictions.csv` | Historical performance tab. Live tickets work without it |
 | `tickets.csv`, `tickets.xlsx` | Local records and Excel export, created on first save. Back up the CSV before moving computers |
 | `test_support.py` | Automated tests using temporary ticket files |
@@ -82,6 +84,7 @@ The [Tobi-Bueck customer support dataset](https://huggingface.co/datasets/Tobi-B
 Run the following from the project folder. Training overwrites generated models and reports. Skip the download if the source CSV is already present.
 
 ```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-training.txt
 Invoke-WebRequest -Uri "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets/resolve/main/aa_dataset-tickets-multi-lang-5-2-50-version.csv" -OutFile tobi_support_source.csv
 .\.venv\Scripts\python.exe prepare_tobi.py
 .\.venv\Scripts\python.exe train_routing.py

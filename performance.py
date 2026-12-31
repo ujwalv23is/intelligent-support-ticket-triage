@@ -4,9 +4,15 @@ from pathlib import Path
 import altair as alt
 import pandas as pd
 import streamlit as st
-from sklearn.metrics import accuracy_score, f1_score
 
 PREDICTIONS = Path(__file__).parent / "tuned_model" / "predictions.csv"
+
+
+def macro_f1(actual, predicted):
+    # Per department, F1 = 2 * true positives / (actual count + predicted count).
+    counts = actual.value_counts().add(predicted.value_counts(), fill_value=0)
+    correct = actual[actual == predicted].value_counts().reindex(counts.index, fill_value=0)
+    return (2 * correct / counts).mean()
 
 
 def draw_matrix(actual, predicted):
@@ -51,8 +57,8 @@ def show_evaluation():
     columns = st.columns(3)
     columns[0].metric("Test tickets", f"{len(data):,}", border=True)
     for column, label, score in [
-        (columns[1], "Accuracy", accuracy_score),
-        (columns[2], "Macro F1", lambda a, b: f1_score(a, b, average="macro")),
+        (columns[1], "Accuracy", lambda a, b: (a == b).mean()),
+        (columns[2], "Macro F1", macro_f1),
     ]:
         current = score(actual, predicted)
         previous = score(actual, data["Original SVM"])
